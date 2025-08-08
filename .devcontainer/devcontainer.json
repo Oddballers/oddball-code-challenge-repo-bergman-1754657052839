@@ -1,0 +1,40 @@
+{
+  "name": "DevOps Challenge Environment",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:0-20-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/bun:1": {},
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "1.6.0"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/aws-cli:1": {}
+  },
+  "forwardPorts": [
+    3000,
+    9090,
+    4566
+  ],
+  "postCreateCommand": "bun install && chmod +x scripts/*.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      },
+      "extensions": [
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "oderwat.indent-rainbow",
+        "ms-vsliveshare.vsliveshare",
+        "orta.vscode-jest",
+        "ms-python.python",
+        "hashicorp.terraform",
+        "ms-azuretools.vscode-docker",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions",
+        "amazonwebservices.aws-toolkit-vscode"
+      ]
+    }
+  }
+}

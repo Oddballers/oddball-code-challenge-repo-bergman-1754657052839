@@ -1,0 +1,45 @@
+name: Deploy Infrastructure
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.0
+          
+      # TODO: Add terraform validate step
+      # TODO: Add terraform plan step
+      
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      # BUG: Missing Node.js setup
+      - name: Install dependencies
+        run: npm install
+        
+      - name: Run tests
+        run: npm test
+        
+      # TODO: Add integration tests with LocalStack
+      
+  deploy:
+    needs: [validate, test]
+    runs-on: ubuntu-latest
+    # BUG: Missing environment protection
+    steps:
+      - uses: actions/checkout@v4
+      
+      # TODO: Add deployment steps
+      # TODO: Add rollback strategy
